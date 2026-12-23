@@ -29,3 +29,12 @@ Settings: standard genetic code, ATG start only, minimum length 75 nt. The longe
 
 ## Data
 Synthetic, fictional training data from EdVyro.
+
+## Optional upgrade
+Choose a minimum ORF length and plot GC content:
+```
+python seqtools.py bio-sequences-sample.fasta filtered.csv --min-orf 300 --plot gc_content.png
+```
+Sequences with a longest ORF shorter than the minimum have no ORF listed.
+
+![GC content of each sequence](gc_content.png)
