@@ -79,10 +79,12 @@ def longest_orf(seq):
     return best
 
 
-def main(fasta_path, out_csv):
+def main(fasta_path, out_csv, min_orf=0, plot=None):
     rows = []
     for seq_id, seq in read_fasta(fasta_path):
         orf = longest_orf(seq)
+        if orf and orf["length_nt"] < min_orf:
+            orf = None
         rows.append({
             "id": seq_id, "length": len(seq), "gc_percent": round(gc_content(seq), 2),
             "orf_strand": orf["strand"] if orf else "", "orf_start": orf["start"] if orf else "",
@@ -96,7 +98,24 @@ def main(fasta_path, out_csv):
     print(f"{'ID':<14}{'Length':>8}{'GC%':>8}")
     for r in rows:
         print(f"{r['id']:<14}{r['length']:>8}{r['gc_percent']:>8}")
+    if plot:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        plt.figure(figsize=(10, 5))
+        plt.bar([r["id"] for r in rows], [r["gc_percent"] for r in rows])
+        plt.ylabel("GC content (%)")
+        plt.xticks(rotation=45, ha="right")
+        plt.tight_layout()
+        plt.savefig(plot)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("fasta")
+    parser.add_argument("out_csv")
+    parser.add_argument("--min-orf", type=int, default=0)
+    parser.add_argument("--plot")
+    args = parser.parse_args()
+    main(args.fasta, args.out_csv, args.min_orf, args.plot)
