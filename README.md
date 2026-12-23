@@ -20,5 +20,13 @@ Both strands are read in 3 frames, from ATG to the first stop (TAA, TAG, TGA). T
 - Reverse complement of ATGC is GCAT.
 - ATGGCCTAA translates to MA, then stop.
 
+## Comparison with NCBI ORFfinder
+Settings: standard genetic code, ATG start only, minimum length 75 nt. The longest ORF matched for both sequences.
+
+| Sequence | Strand | Start-end (forward strand) | Length (nt) | Protein (aa) |
+|---|---|---|---|---|
+| SYN_SEQ_02 | - | 175-435 | 261 | 86 |
+| SYN_SEQ_11 | + | 3-347 | 345 | 114 |
+
 ## Data
 Synthetic, fictional training data from EdVyro.
