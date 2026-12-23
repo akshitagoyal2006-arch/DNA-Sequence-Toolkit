@@ -1,5 +1,5 @@
 # DNA-Sequence-Toolkit
-
+All project files are in the dna-sequence-toolkit folder. Open that folder before running the commands below.
 Reads 12 DNA sequences with Biopython and reports length, GC content and the longest open reading frame on both strands.
 
 ## How to run
