@@ -93,8 +93,9 @@ def main(fasta_path, out_csv):
         writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    print(f"{'ID':<14}{'Length':>8}{'GC%':>8}")
     for r in rows:
-        print(r)
+        print(f"{r['id']:<14}{r['length']:>8}{r['gc_percent']:>8}")
 
 
 if __name__ == "__main__":
